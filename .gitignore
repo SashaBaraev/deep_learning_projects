@@ -1,0 +1,87 @@
+# --- Python bytecode -------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- Packaging / build artifacts -------------------------------------------
+build/
+dist/
+sdist/
+wheels/
+*.egg-info/
+*.egg
+.eggs/
+MANIFEST
+pip-wheel-metadata/
+share/python-wheels/
+
+# NOTE: the DRB1 reference CSVs under src/presto/data/ are package data and
+# MUST stay tracked - the package cannot import without them. Never add a
+# blanket data/ or *.csv rule here.
+
+# --- Virtual environments --------------------------------------------------
+.venv/
+venv/
+ENV/
+env/
+.python-version
+pyvenv.cfg
+
+# --- Jupyter / IPython -----------------------------------------------------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+profile_default/
+ipython_config.py
+
+# --- Testing & coverage ----------------------------------------------------
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.cover
+.hypothesis/
+
+# --- Type checkers & linters -----------------------------------------------
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# --- Editors & IDEs --------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.spyderproject
+.spyproject
+
+# --- OS cruft --------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# --- PresTO run outputs ----------------------------------------------------
+# Everything the CLI writes to --output_path. These regenerate in seconds.
+results/
+runs/
+output/
+
+# The plotly figures embed plotly.js, so each is several MB - too big to track
+# for something a single CLI run reproduces. examples/selected_panel.csv is
+# only ~1 KB and is worth keeping as a committed sample of the output format.
+examples/*.html
+
+# --- Secrets / local config ------------------------------------------------
+.env
+.env.local
+*.local.toml
